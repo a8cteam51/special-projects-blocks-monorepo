@@ -33,6 +33,12 @@ function wpcomDarkLightMode() {
 	 */
 	updateToggleClass( window );
 
+	/**
+	 * Name the mode a click switches to. The saved label names the Default Mode
+	 * and doesn't know a stored choice, so set it from the current scheme
+	 */
+	updateToggleAriaLabel( window );
+
 	//add interactivity ( click, slide )
 	let pointerActive = false;
 	let pointerStartX = 0;
