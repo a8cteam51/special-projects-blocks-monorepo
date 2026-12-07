@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Light Dark Toggle
  * Description:       Allows a site to have a light and dark mode toggle.
- * Version:           0.2.3
+ * Version:           0.2.4
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Automattic Special Projects Team

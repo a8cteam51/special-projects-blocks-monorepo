@@ -1,4 +1,4 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 
 let startingColorScheme = 'light';
 
@@ -24,7 +24,10 @@ export function setInitialColorScheme( color ) {
  * @return {Function} A function that removes the event listener
  */
 export function addToggleModeListener( window ) {
-	const handler = () => updateToggleClass( window );
+	const handler = () => {
+		updateToggleClass( window );
+		updateToggleAriaLabel( window );
+	};
 
 	window.addEventListener( 'storage', handler );
 
@@ -79,24 +82,24 @@ export function updateToggleClass( window ) {
 }
 
 /**
- * Updates the aria label for the toggle button
+ * Gets the label for a toggle, naming the mode a click switches to
+ * @param {string} colorScheme The current color scheme
+ * @return {string} The label
+ */
+export function getToggleAriaLabel( colorScheme ) {
+	return colorScheme === 'light'
+		? __( 'Switch to dark mode', 'light-dark-toggle' )
+		: __( 'Switch to light mode', 'light-dark-toggle' );
+}
+
+/**
+ * Updates the aria label for every toggle on the page
  * @param {window} window The window object
  */
 export function updateToggleAriaLabel( window ) {
-	const toggle = window.document.querySelector(
-		'.wp-block-wpcomsp-light-dark-toggle'
-	);
+	const label = getToggleAriaLabel( getColorScheme( window ) );
 
-	if ( ! toggle ) {
-		return;
-	}
-
-	const colorScheme = getColorScheme( window );
-	const label = sprintf(
-		/* translators: %s: color mode */
-		__( 'Switch to %s mode', 'light-dark-toggle' ),
-		colorScheme
-	);
-
-	toggle.setAttribute( 'aria-label', label );
+	window.document
+		.querySelectorAll( '.wp-block-wpcomsp-light-dark-toggle' )
+		.forEach( ( toggle ) => toggle.setAttribute( 'aria-label', label ) );
 }
