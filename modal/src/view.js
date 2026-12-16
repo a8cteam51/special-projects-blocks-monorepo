@@ -3,6 +3,18 @@
  */
 import { store, getContext, getElement, withSyncEvent } from '@wordpress/interactivity';
 
+// Where the last press started. A drag, such as one that selects text, ends in a click on whatever
+// element holds both of its ends, and that can be an empty wrapper.
+let pressed = null;
+
+document.addEventListener(
+	'pointerdown',
+	( event ) => {
+		pressed = event.target;
+	},
+	true
+);
+
 const { actions, state, helpers } = store( 'a8csp/modal', {
 	state: {
 		get isModalOpen() {
@@ -111,6 +123,11 @@ const { actions, state, helpers } = store( 'a8csp/modal', {
 
 			// The click that opened a modal, from a Modal button with any classes.
 			if ( event.target.closest( '.wp-block-a8csp-modal' ) ) {
+				return;
+			}
+
+			// A click from the keyboard has no detail, and no press before it.
+			if ( event.detail && event.target !== pressed ) {
 				return;
 			}
 
