@@ -2,7 +2,7 @@
 Contributors:      wpspecialprojects
 Tags:              block
 Tested up to:      6.7
-Stable tag:        0.2.3
+Stable tag:        0.2.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,9 @@ If you would like to change how the toggle look, it can be styled using the `wp-
 The inner of the toggle is controlled by `wp-block-wpcomsp-light-dark-toggle:before`
 
 == Changelog ==
+
+= 0.2.4 =
+* Fixed: the button's label names the mode a click switches to. It named the current mode, so a screen reader heard "Switch to dark mode" on a page that was already dark.
 
 = 0.2.3 =
 * Fixed: a visitor with no stored preference now starts in the block's Default Mode. The setting was ignored, so every first visit started in the light scheme.

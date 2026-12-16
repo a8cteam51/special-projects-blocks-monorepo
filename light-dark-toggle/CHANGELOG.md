@@ -1,3 +1,9 @@
+## 0.2.4 (2026-12-06)
+
+### Fixed
+
+-   The button's label names the mode a click switches to. It named the current mode, so a screen reader heard "Switch to dark mode" on a page that was already dark. The label is right on the first visit, after a click, and on a return visit with a stored choice.
+
 ## 0.2.3 (2026-10-27)
 
 ### Fixed
