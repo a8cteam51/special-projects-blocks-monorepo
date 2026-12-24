@@ -2,7 +2,7 @@
 Contributors:      wpspecialprojects
 Tags:              block, navigation, menu, mega-menu, interactivity
 Tested up to:      6.8
-Stable tag:        0.3.0
+Stable tag:        0.4.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,11 @@ The filter also receives the block attributes, so this can be set per panel (by 
 No. The frontend behaviour is built on the WordPress Interactivity API and ships with the plugin. You only need the block editor and Site Editor to configure menus.
 
 == Changelog ==
+
+= 0.4.0 =
+* Fixed: Text in a panel is no longer right-aligned unless its block is set to be.
+* Fixed: List and Page List blocks in a panel keep their bullets, numbers, indents and nested items.
+* Fixed: A Navigation block in a panel is now visible. Menus in a panel no longer use an overlay.
 
 = 0.3.0 =
 * Added: "Open on hover" setting for opening the panel with a mouse pointer.

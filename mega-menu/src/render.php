@@ -57,9 +57,11 @@ $mega_menu_panel_image_loading = static function ( $loading_attrs, $tag_name ) u
 };
 
 add_filter( 'pre_wp_get_loading_optimization_attributes', $mega_menu_panel_image_loading, 10, 2 );
+add_filter( 'render_block_data', 'a8csp_mega_menu_show_panel_navigation' );
 ob_start();
 block_template_part( $mega_menu_blocks_menu_slug );
 $mega_menu_panel = ob_get_clean();
+remove_filter( 'render_block_data', 'a8csp_mega_menu_show_panel_navigation' );
 remove_filter( 'pre_wp_get_loading_optimization_attributes', $mega_menu_panel_image_loading, 10 );
 
 // Images that the enclosing template part's content filter processes later.
