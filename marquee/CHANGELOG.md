@@ -1,3 +1,7 @@
+0.3.0
+- Add: "Show pause button" setting, off by default. The view script puts a button before the row that stops and restarts it, by mouse, keyboard and touch (WCAG 2.2.2). It is hidden with reduced motion, because the row is still. A theme can set `--marquee-toggle-size`, `--marquee-toggle-background` and `--marquee-toggle-color` (#270).
+- Add: The row stops while a link in it has keyboard focus, and the link is scrolled into view (#270).
+
 0.2.0
 - Add: An "Accessible name" field under Advanced. It tells screen reader users what the row holds. The row becomes a labelled region with that name, which also replaces the generic "Marquee" name used with reduced motion (#273).
 - Add: Speed takes half steps, such as 12.5. The front end used to cut a fraction off (#273).

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Marquee
  * Description:       Provides a marquee effect for your content.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            WordPress Special Projects Team

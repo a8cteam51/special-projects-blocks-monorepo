@@ -50,6 +50,12 @@
 		}
 	}
 
+	// The pause button is only a preview here. It can lie over the last item or
+	// the inserter, so let clicks through.
+	.marquee-toggle {
+		pointer-events: none;
+	}
+
 	// Enable animation only when preview is toggled
 	&.is-previewing .marquee-items {
 		animation: marquee-preview var(--duration) linear infinite !important;

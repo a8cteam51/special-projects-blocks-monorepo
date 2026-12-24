@@ -3,7 +3,7 @@ Contributors:      wpspecialprojects
 Tags:              block, marquee, scrolling, ticker, logos
 Requires at least: 6.7
 Tested up to:      6.7
-Stable tag:        0.2.0
+Stable tag:        0.3.0
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,6 +22,7 @@ In the editor the content stays still so it's easy to edit. Use **Preview Animat
 * **Speed** — 10 to 200 pixels per second, in steps of 0.5 (default 50).
 * **Gap between items** — 0 to 200px (default 20px).
 * **Pause on Hover** — on by default.
+* **Show pause button** — adds a button that stops and restarts the row, also by keyboard and touch. Off by default. A theme can set `--marquee-toggle-size`, `--marquee-toggle-background` and `--marquee-toggle-color`.
 * **Fade Edges** — fades the left and right edges with a mask, so it works over any background. Off by default.
 * **Limit Height** and **Max Height** — caps the marquee and the items inside it, including images, SVGs and videos, at 40 to 800px, so items of mixed sizes sit in a consistent band. Off by default; images are capped at 200px when it's off.
 * **Vertical Alignment** — aligns items to the top, center or bottom of the row.
@@ -34,6 +35,7 @@ The block also supports wide and full alignment, background, text and gradient c
 * Text in the row doesn't wrap, because items inherit `white-space: nowrap`. To let an item wrap, give it a width and set `white-space: normal` on it in your theme's CSS.
 * Marquees hidden when the page loads (for example inside a modal, tab or accordion), or added to the page later, start scrolling once they have a size.
 * Marquees scrolled out of view pause until they're visible again.
+* When a visitor moves to a link in the row with the keyboard, the row stops and scrolls to that link. It starts again when they leave the row.
 * Several marquees can run on the same page.
 * Visitors whose system asks for reduced motion (`prefers-reduced-motion`) see a still row instead, with no repeated content; content wider than the block can be scrolled horizontally, including with the keyboard.
 
@@ -53,6 +55,10 @@ Requirements: Node.js 18+.
 4. `npm start` — development build with file watching
 
 == Changelog ==
+
+= 0.3.0 =
+* Add: "Show pause button" setting, off by default. The button stops and restarts the row by mouse, keyboard and touch. It is hidden for visitors who prefer reduced motion, because their row doesn't move.
+* Add: The row stops while a link in it has keyboard focus, and the link is scrolled into view.
 
 = 0.2.0 =
 * Add: An "Accessible name" field under Advanced tells screen reader users what the row holds.
