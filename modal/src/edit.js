@@ -36,9 +36,12 @@ import { useEffect, useState } from '@wordpress/element';
  * @return {Element} Element to render.
  */
 export default function Edit( props ) {
-	const { attributes, setAttributes } = props;
+	const { attributes, context, setAttributes } = props;
 	const { modalSlug, label } = attributes;
 	const blockProps = useBlockProps();
+
+	// Only a Navigation block provides this context.
+	const isInNavigation = 'showSubmenuIcon' in context;
 
 	// Fetch all template parts.
 	const { hasResolved, records } = useEntityRecords(
@@ -169,7 +172,13 @@ export default function Edit( props ) {
 				</PanelBody>
 			</InspectorControls>
 			<div { ...blockProps }>
-				<button className="wp-block-navigation-item__content">
+				<button
+					className={
+						isInNavigation
+							? 'wp-block-navigation-item__content'
+							: 'wp-element-button'
+					}
+				>
 					<RichText
 						identifier="label"
 						className="wp-block-navigation-item__label"
