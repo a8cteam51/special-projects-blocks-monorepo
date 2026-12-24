@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Mega Menu
  * Description:       Add a menu item that opens a template part area to display as a mega menu.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Automattic Special Projects Team
@@ -58,6 +58,30 @@ function a8csp_mega_menu_template_areas( array $areas ) {
 }
 
 add_filter( 'default_wp_template_part_areas', 'a8csp_mega_menu_template_areas' );
+
+/**
+ * Turns off the overlay menu of the Navigation blocks in a panel.
+ *
+ * Core hides a Navigation block with an overlay menu when it is inside another
+ * Navigation block. The panel already opens and closes, so its menus don't need
+ * an overlay. This walks the inner blocks because core reads a nested Navigation
+ * block's attributes before it runs the filter on that block.
+ *
+ * @param array $parsed_block The parsed block.
+ *
+ * @return array
+ */
+function a8csp_mega_menu_show_panel_navigation( $parsed_block ) {
+	if ( 'core/navigation' === $parsed_block['blockName'] ) {
+		$parsed_block['attrs']['overlayMenu'] = 'never';
+	}
+
+	if ( ! empty( $parsed_block['innerBlocks'] ) ) {
+		$parsed_block['innerBlocks'] = array_map( __FUNCTION__, $parsed_block['innerBlocks'] );
+	}
+
+	return $parsed_block;
+}
 
 /**
  * Add Mega Menu block to the list of allowed blocks for the Navigation block.

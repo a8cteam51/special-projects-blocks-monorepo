@@ -34,6 +34,7 @@
 		overflow: hidden;
 		opacity: 0;
 		position: absolute;
+		text-align: start;
 		transition: opacity 0.1s linear;
 		transform: translateX(50%);
 		width: var(--wp--style--global--wide-size);
@@ -44,6 +45,46 @@
 			position: relative;
 			right: unset;
 			transform: unset;
+		}
+
+		// Lets the submenus of a Navigation block in the panel open past its edge.
+		&:where(:has(.wp-block-navigation .wp-block-navigation__submenu-container)) {
+			overflow: visible;
+		}
+
+		// Core styles every list in a Navigation block as menu items. The lists
+		// in the panel are content, so they get their bullets and indents back.
+		// A Page List in one of the panel's own Navigation blocks is a menu.
+		$page-list: ".wp-block-page-list:where(:not(.wp-block-a8csp-mega-menu__menu-container .wp-block-navigation *))";
+		$lists: ":is(.wp-block-list, #{$page-list})";
+		// A list style, such as a theme's checkmarks, sets its own marker.
+		$no-style: ":where(:not([class*='is-style-']))";
+
+		ul#{$lists} {
+			display: block;
+			padding-inline-start: revert;
+		}
+
+		ul#{$lists}#{$no-style} {
+			list-style-type: disc;
+		}
+
+		#{$lists} li {
+			list-style: inherit;
+		}
+
+		#{$lists} ul#{$no-style} {
+			list-style-type: circle;
+		}
+
+		ul#{$lists}:not(:first-child):where(:not(li > ul)) {
+			margin-block-start: var(--wp--style--block-gap, 1em);
+		}
+
+		// Core hides nested pages in a dropdown.
+		#{$page-list} .wp-block-navigation__submenu-container {
+			all: revert;
+			list-style-type: circle;
 		}
 	}
 

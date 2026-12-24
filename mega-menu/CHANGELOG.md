@@ -1,3 +1,11 @@
+## 0.4.0 (2026-12-24)
+
+### Fixed
+
+-   Text in a panel is no longer right-aligned unless its block is set to be. Panels that relied on this now start at the left (#118).
+-   List and Page List blocks in a panel keep their bullets, numbers, indents and nested items. Core's Navigation styles had removed them (#118).
+-   A Navigation block in a panel is now visible. Core hides one that has an overlay menu inside another Navigation block, so menus in a panel no longer use an overlay (#118).
+
 ## 0.3.0 (2026-10-21)
 
 ### Added
