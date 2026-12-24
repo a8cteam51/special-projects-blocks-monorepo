@@ -2,7 +2,7 @@ import { ToggleControl, Flex, Button, FlexBlock } from "@wordpress/components";
 import { MediaUpload, MediaUploadCheck } from "@wordpress/block-editor";
 import { __ } from "@wordpress/i18n";
 
-import { isDirectVideoUrl } from "./utils";
+import { isDirectVideoUrl } from './utils';
 
 const VideoControls = (props) => {
 	const {
@@ -18,8 +18,8 @@ const VideoControls = (props) => {
 	// Playback options apply to Media Library videos and direct video file
 	// URLs, which render as <video>; oEmbed providers use their own player.
 	if (
-		!selectedVideoId ||
-		("external" === videoSource && !isDirectVideoUrl(selectedVideoId))
+		! selectedVideoId ||
+		( 'external' === videoSource && ! isDirectVideoUrl( selectedVideoId ) )
 	) {
 		return null;
 	}
