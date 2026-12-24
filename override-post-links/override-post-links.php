@@ -161,7 +161,7 @@ add_filter( 'render_block_core/post-excerpt', 'wpcomsp_maybe_modify_post_link', 
  * @return void
  */
 function wpcomsp_exit_post_if_external_link() {
-	if ( ! is_single() ) {
+	if ( ! is_single() || is_preview() ) {
 		return;
 	}
 

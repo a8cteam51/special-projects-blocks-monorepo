@@ -51,7 +51,7 @@ Requirements: Node.js 18+.
 == Changelog ==
 
 = 0.1.3 =
-* Fixed: single posts with a News Link redirect to the blog archive again, as documented. The redirect was unhooked in 0.1.1 (#41), in the change that guarded it against redirect loops. Return an empty string from `wpcomsp_override_post_links_redirect_url` to keep the singles accessible.
+* Fixed: single posts with a News Link redirect to the blog archive again, as documented. The redirect was unhooked in 0.1.1 (#41), in the change that guarded it against redirect loops. Previews aren't redirected. Return an empty string from `wpcomsp_override_post_links_redirect_url` to keep the singles accessible.
 * Fixed: the Stable tag matches the plugin version.
 
 = 0.1.2 =
