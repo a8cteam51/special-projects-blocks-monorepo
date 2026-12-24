@@ -1,3 +1,14 @@
+## 0.2.0 (2026-12-24)
+
+### Changed
+
+-   The Modal button takes the theme's button style in block themes, in the editor and on the front end. It showed as a browser default button on the front end and as plain text in the editor. To keep it unstyled, return an empty array from the `a8csp_blocks_modal_button_classes` filter. A button in a Navigation block looks the same as before, and so does the front end of a theme without a `theme.json` (#119).
+
+### Fixed
+
+-   The button lines up with the content around it. It now has a `wp-block-a8csp-modal-wrapper` element around it, except in a Navigation block (#119).
+-   Classes returned as an array from the `a8csp_blocks_modal_button_classes` filter are now output correctly.
+
 ## 0.1.7 (2026-12-16)
 
 ### Fixed

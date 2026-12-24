@@ -3,7 +3,7 @@ Contributors:      wpspecialprojects
 Tags:              block, modal, dialog, interactivity, accessibility
 Requires at least: 6.6
 Tested up to:      6.8
-Stable tag:        0.1.7
+Stable tag:        0.2.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,11 @@ Yes. The plugin adds the Modal button to the blocks allowed inside the core Navi
 Yes. A Modal button can be placed inside a modal's content to trigger a second modal. When the second modal closes, focus returns to the button that opened it.
 
 == Changelog ==
+
+= 0.2.0 =
+* Changed: The Modal button takes the theme's button style in block themes, in the editor and on the front end. A button in a Navigation block looks the same as before.
+* Fix: The button lines up with the content around it.
+* Fix: Classes returned as an array from the `a8csp_blocks_modal_button_classes` filter are now output correctly.
 
 = 0.1.7 =
 * Fix: on a page served by a block template, the modals are no longer printed when it shows no Modal button. A search results page or archive that lists titles and excerpts printed every modal, unstyled, below the footer when its first post contained a Modal button.

@@ -20,7 +20,14 @@ if ( ! $a8csp_blocks_modal_label || ! $a8csp_blocks_modal_slug ) {
 // Tells a8csp_modal_insert_modal_templates() that the page needs the modal templates.
 do_action( 'a8csp_modal_button_rendered', $a8csp_blocks_modal_slug );
 
-$a8csp_blocks_modal_button_classes = apply_filters( 'a8csp_blocks_modal_button_classes', array() );
+// Only a Navigation block provides this context. A button there looks like the other menu items.
+$a8csp_blocks_modal_in_navigation = isset( $block->context['showSubmenuIcon'] );
+
+// Gives the button the theme.json button style. A theme without a theme.json styles the button element itself,
+// and the class would replace that with core's default.
+$a8csp_blocks_modal_button_classes = ! $a8csp_blocks_modal_in_navigation && wp_theme_has_theme_json() ? array( 'wp-element-button' ) : array();
+$a8csp_blocks_modal_button_classes = apply_filters( 'a8csp_blocks_modal_button_classes', $a8csp_blocks_modal_button_classes );
+$a8csp_blocks_modal_button_classes = implode( ' ', (array) $a8csp_blocks_modal_button_classes );
 $a8csp_blocks_modal_button_id      = wp_unique_id( '-button-' );
 $a8csp_blocks_modal_button         = $a8csp_blocks_modal_slug . $a8csp_blocks_modal_button_id;
 
@@ -31,7 +38,11 @@ wp_interactivity_state(
 	)
 );
 
+// The wrapper lets the layout align the button with the content around it.
 ?>
+<?php if ( ! $a8csp_blocks_modal_in_navigation ) : ?>
+<div class="wp-block-a8csp-modal-wrapper">
+<?php endif; ?>
 <button
 	<?php echo wp_kses_data( get_block_wrapper_attributes( array( 'class' => $a8csp_blocks_modal_button_classes ) ) ); ?>
 	data-wp-interactive="a8csp/modal"
@@ -54,3 +65,6 @@ wp_interactivity_state(
 >
 	<?php echo esc_html( $a8csp_blocks_modal_label ); ?>
 </button>
+<?php if ( ! $a8csp_blocks_modal_in_navigation ) : ?>
+</div>
+<?php endif; ?>
