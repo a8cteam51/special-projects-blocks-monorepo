@@ -33,6 +33,7 @@ import {
 	RangeControl,
 	ToggleControl,
 	SelectControl,
+	TextControl,
 	Button,
 } from '@wordpress/components';
 import { useState, useRef, useEffect } from '@wordpress/element';
@@ -60,6 +61,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		verticalAlignment,
 		hasMaxHeight,
 		maxHeight,
+		ariaLabel,
 	} = attributes;
 	const [ isPreviewingAnimation, setIsPreviewingAnimation ] =
 		useState( false );
@@ -163,6 +165,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						min={ 10 }
 						max={ 200 }
+						step={ 0.5 }
 					/>
 					<RangeControl
 						label={ __( 'Gap between items', 'marquee' ) }
@@ -234,6 +237,21 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 					</BaseControl>
 				</PanelBody>
+			</InspectorControls>
+			<InspectorControls group="advanced">
+				<TextControl
+					__nextHasNoMarginBottom
+					__next40pxDefaultSize
+					label={ __( 'Accessible name', 'marquee' ) }
+					help={ __(
+						'Tells screen reader users what the row holds, for example “Brands we have worked with”.',
+						'marquee'
+					) }
+					value={ ariaLabel || '' }
+					onChange={ ( value ) =>
+						setAttributes( { ariaLabel: value || undefined } )
+					}
+				/>
 			</InspectorControls>
 			<div { ...blockProps }>
 				<div className="marquee-content">
