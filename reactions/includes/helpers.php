@@ -138,7 +138,7 @@ function wpcomsp_reactions_update_reaction( int $post_id, string $reaction, stri
 	// Get existing reaction.
 	$existing_reaction = $wpdb->get_row(
 		$wpdb->prepare(
-			'SELECT id, reaction_type FROM %i WHERE session_token = %s AND post_id = %d',
+			'SELECT id, reaction_type, user_id FROM %i WHERE session_token = %s AND post_id = %d',
 			$table_name,
 			$token,
 			$post_id
@@ -159,7 +159,7 @@ function wpcomsp_reactions_update_reaction( int $post_id, string $reaction, stri
 			$format = array( '%s' );
 
 			// A reaction made as a guest belongs to whoever is now logged in on the same browser.
-			if ( $user_id ) {
+			if ( $user_id && empty( $existing_reaction->user_id ) ) {
 				$data['user_id'] = $user_id;
 				$format[]        = '%d';
 			}

@@ -75,7 +75,7 @@ Click the **Create Table** button in that notice. The plugin will recreate the `
 
 = 0.1.3 =
 * Fixed: reaction buttons are announced by their label and count (e.g. "Heart 3") instead of the reaction's slug. When labels are hidden, the label is still in the button for screen readers.
-* Fixed: changing a reaction while logged in attributes it to that user, so a reaction first made as a guest in the same browser no longer stays a guest reaction.
+* Fixed: changing a reaction made as a guest while logged in, in the same browser, attributes it to that user. A reaction that already belongs to a user stays theirs.
 
 = 0.1.2 =
 * Removed the self-update mechanism. Updates are now installed manually from GitHub releases.
