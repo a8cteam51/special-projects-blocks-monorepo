@@ -189,7 +189,7 @@ export default function Edit( props ) {
 							} )
 						}
 						aria-label={ __(
-							'Mega menu link text',
+							'Button text',
 							'modal'
 						) }
 						placeholder={ __(

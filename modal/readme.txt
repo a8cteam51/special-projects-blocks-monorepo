@@ -3,7 +3,7 @@ Contributors:      wpspecialprojects
 Tags:              block, modal, dialog, interactivity, accessibility
 Requires at least: 6.8
 Tested up to:      6.8
-Stable tag:        0.2.0
+Stable tag:        0.2.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,11 @@ Yes. The plugin adds the Modal button to the blocks allowed inside the core Navi
 Yes. A Modal button can be placed inside a modal's content to trigger a second modal. When the second modal closes, focus returns to the button that opened it.
 
 == Changelog ==
+
+= 0.2.1 =
+* Fix: Closing a modal, or opening another one from inside it, pauses the video and audio in it. Players in an iframe are not stopped.
+* Fix: A button whose modal was deleted or renamed does nothing. In a block theme, clicking it made the whole page unusable until a reload.
+* Fix: The button's text field in the editor is announced as "Button text" instead of "Mega menu link text".
 
 = 0.2.0 =
 * Changed: The Modal button takes the theme's button style in block themes, in the editor and on the front end. A button in a Navigation block looks the same as before.
