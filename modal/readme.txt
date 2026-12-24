@@ -75,6 +75,7 @@ Yes. A Modal button can be placed inside a modal's content to trigger a second m
 
 = 0.2.1 =
 * Fix: Closing a modal, or opening another one from inside it, pauses the video and audio in it. Players in an iframe are not stopped.
+* Fix: A button whose modal was deleted or renamed does nothing. In a block theme, clicking it made the whole page unusable until a reload.
 * Fix: The button's text field in the editor is announced as "Button text" instead of "Mega menu link text".
 
 = 0.2.0 =

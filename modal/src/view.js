@@ -77,6 +77,11 @@ const { actions, state, helpers } = store( 'a8csp/modal', {
 			const modal = helpers.getModal( id );
 			const body = helpers.getBody();
 
+			// The button's template part was deleted or renamed.
+			if ( ! modal ) {
+				return;
+			}
+
 			// Opening a modal from inside another one hides the first without closing it.
 			if ( state.selected && state.selected !== id ) {
 				helpers.stopMedia( helpers.getModal( state.selected ) );

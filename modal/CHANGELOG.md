@@ -3,6 +3,7 @@
 ### Fixed
 
 -   Closing a modal, or opening another one from inside it, pauses the video and audio in it. They kept playing after the modal was gone. A muted autoplay video, such as a Cover block's background, keeps running. Players in an iframe are not stopped.
+-   A button whose modal was deleted or renamed does nothing. In a block theme, clicking it made the whole page unusable until a reload.
 -   The button's text field in the editor is announced as "Button text". It was announced as "Mega menu link text".
 
 ## 0.2.0 (2026-12-24)
