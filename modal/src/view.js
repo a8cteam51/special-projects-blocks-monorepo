@@ -77,6 +77,11 @@ const { actions, state, helpers } = store( 'a8csp/modal', {
 			const modal = helpers.getModal( id );
 			const body = helpers.getBody();
 
+			// Opening a modal from inside another one hides the first without closing it.
+			if ( state.selected && state.selected !== id ) {
+				helpers.stopMedia( helpers.getModal( state.selected ) );
+			}
+
 			state.selected = id;
 
 			// Don't return focus to the clicked button if it is inside a modal.
