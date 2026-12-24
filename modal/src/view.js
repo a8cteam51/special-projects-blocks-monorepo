@@ -60,6 +60,7 @@ const { actions, state, helpers } = store( 'a8csp/modal', {
 
 			state.selected = null;
 
+			helpers.stopMedia( modal );
 			actions.togglePageFocus( false );
 
 			// This is needed as the focus cannot be set until the modal is fully visible.
@@ -153,6 +154,14 @@ const { actions, state, helpers } = store( 'a8csp/modal', {
 		},
 		getCloseBtn: ( modal ) => {
 			return modal.getElementsByClassName( 'close-modal' )[ 0 ];
+		},
+		stopMedia( modal ) {
+			modal.querySelectorAll( 'video, audio' ).forEach( ( media ) => {
+				// A background video, such as a Cover block's, has no controls to start it again.
+				if ( ! ( media.autoplay && media.muted ) ) {
+					media.pause();
+				}
+			} );
 		},
 		hasTransition( element ) {
 			return parseFloat( getComputedStyle(element)['transitionDuration'] );

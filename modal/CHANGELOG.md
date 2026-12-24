@@ -1,3 +1,10 @@
+## 0.2.1 (2026-12-24)
+
+### Fixed
+
+-   Closing a modal pauses the video and audio in it. They kept playing after the modal closed. A muted autoplay video, such as a Cover block's background, keeps running. Players in an iframe are not stopped.
+-   The button's text field in the editor is announced as "Button text". It was announced as "Mega menu link text".
+
 ## 0.2.0 (2026-12-24)
 
 ### Changed
