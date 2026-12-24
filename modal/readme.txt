@@ -1,7 +1,7 @@
 === Modal ===
 Contributors:      wpspecialprojects
 Tags:              block, modal, dialog, interactivity, accessibility
-Requires at least: 6.6
+Requires at least: 6.8
 Tested up to:      6.8
 Stable tag:        0.2.0
 License:           GPL-2.0-or-later
@@ -75,6 +75,7 @@ Yes. A Modal button can be placed inside a modal's content to trigger a second m
 
 = 0.2.0 =
 * Changed: The Modal button takes the theme's button style in block themes, in the editor and on the front end. A button in a Navigation block looks the same as before.
+* Changed: Requires WordPress 6.8. Since 0.1.3 the button has done nothing on WordPress 6.6 and 6.7.
 * Fix: The button lines up with the content around it.
 * Fix: Classes returned as an array from the `a8csp_blocks_modal_button_classes` filter are now output correctly.
 

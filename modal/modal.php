@@ -3,7 +3,7 @@
  * Plugin Name:       Modal
  * Description:       A modal block that can be toggled open and closed.
  * Version:           0.2.0
- * Requires at least: 6.6
+ * Requires at least: 6.8
  * Requires PHP:      7.2
  * Author:            Automattic Special Projects Team
  * Author URI:        https://specialprojects.automattic.com/

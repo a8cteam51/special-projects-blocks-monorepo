@@ -3,6 +3,7 @@
 ### Changed
 
 -   The Modal button takes the theme's button style in block themes, in the editor and on the front end. It showed as a browser default button on the front end and as plain text in the editor. To keep it unstyled, return an empty array from the `a8csp_blocks_modal_button_classes` filter. A button in a Navigation block looks the same as before, and so does the front end of a theme without a `theme.json` (#119).
+-   Requires WordPress 6.8. Since 0.1.3 the button has done nothing on WordPress 6.6 and 6.7, because those versions don't have the `withSyncEvent` function it uses.
 
 ### Fixed
 
