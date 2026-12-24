@@ -41,12 +41,6 @@
 			margin-bottom: 0;
 		}
 
-		// Override any nested block container styles
-		[data-block] {
-			margin: 0 !important;
-			max-width: none !important;
-		}
-
 		// Style the block inserter
 		> .block-list-appender {
 			position: static;
@@ -99,8 +93,12 @@
 	}
 }
 
+// The marquee's own block list. A Quote or Group in it has a block list too,
+// which keeps its own layout.
+$items: ".marquee-items > .block-editor-inner-blocks > .block-editor-block-list__layout";
+
 // Override WordPress block list styles
-.wp-block-a8csp-marquee .block-editor-block-list__layout {
+.wp-block-a8csp-marquee #{$items} {
 	display: flex !important;
 	flex-direction: row !important;
 	flex-wrap: nowrap !important;
@@ -112,6 +110,11 @@
 		margin-bottom: 0;
 	}
 
+	> [data-block] {
+		margin: 0 !important;
+		max-width: none !important;
+	}
+
 	// As on the front end: an Auto-mode Grid group is a size container and
 	// would collapse to nothing in this row.
 	> .is-layout-grid {
@@ -120,7 +123,7 @@
 }
 
 // Mirror the height cap on the editor's own block list wrapper
-.wp-block-a8csp-marquee.has-max-height .block-editor-block-list__layout {
+.wp-block-a8csp-marquee.has-max-height #{$items} {
 	max-height: var(--marquee-max-height, 200px);
 
 	> * {
@@ -129,14 +132,14 @@
 }
 
 // Apply alignment to block list layout
-.wp-block-a8csp-marquee.align-top .block-editor-block-list__layout {
+.wp-block-a8csp-marquee.align-top #{$items} {
 	align-items: flex-start;
 }
 
-.wp-block-a8csp-marquee.align-center .block-editor-block-list__layout {
+.wp-block-a8csp-marquee.align-center #{$items} {
 	align-items: center;
 }
 
-.wp-block-a8csp-marquee.align-bottom .block-editor-block-list__layout {
+.wp-block-a8csp-marquee.align-bottom #{$items} {
 	align-items: flex-end;
 }

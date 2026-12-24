@@ -1,3 +1,8 @@
+0.2.0
+- Add: An "Accessible name" field under Advanced. It tells screen reader users what the row holds. The row becomes a labelled region with that name, which also replaces the generic "Marquee" name used with reduced motion (#273).
+- Add: Speed takes half steps, such as 12.5. The front end used to cut a fraction off (#273).
+- Fix: In the editor, the content of a Quote, Group or Grid inside the marquee was laid out as one row. It now keeps its own layout, as on the front end (#273).
+
 0.1.9
 - Fix: The marquee was about 8px taller than its items, with an empty band below the row. The scrolling track sat on a line of text and took the line's descent; it no longer does (#227).
 - Fix: A Row group, or a Grid group with a set column count, used as an item lost its layout and stacked its children, because every item was forced to `display: inline-block`. Items now keep their own display (#228).

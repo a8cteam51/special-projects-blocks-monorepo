@@ -28,7 +28,9 @@ export default function save( { attributes } ) {
 		verticalAlignment,
 		hasMaxHeight,
 		maxHeight,
+		ariaLabel,
 	} = attributes;
+	const label = ariaLabel?.trim();
 	const blockProps = useBlockProps.save( {
 		className: `wp-block-a8csp-marquee direction-${ direction }${
 			fadeEdges ? ' has-fade' : ''
@@ -45,7 +47,13 @@ export default function save( { attributes } ) {
 
 	return (
 		<div { ...blockProps }>
-			<div className="marquee-content">
+			<div
+				className="marquee-content"
+				{ ...( label && {
+					role: 'region',
+					'aria-label': label,
+				} ) }
+			>
 				<div className="marquee-items">
 					<InnerBlocks.Content />
 				</div>

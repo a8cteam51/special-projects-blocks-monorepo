@@ -155,10 +155,19 @@ function updateScrollRegion( state ) {
 
 	if ( scrollable ) {
 		content.setAttribute( 'tabindex', '0' );
+	} else {
+		content.removeAttribute( 'tabindex' );
+	}
+
+	// A name set in the editor stays, whether or not the row can scroll.
+	if ( state.named ) {
+		return;
+	}
+
+	if ( scrollable ) {
 		content.setAttribute( 'role', 'region' );
 		content.setAttribute( 'aria-label', __( 'Marquee', 'marquee' ) );
 	} else {
-		content.removeAttribute( 'tabindex' );
 		content.removeAttribute( 'role' );
 		content.removeAttribute( 'aria-label' );
 	}
@@ -396,7 +405,7 @@ function initMarquee( marquee ) {
 		cls.startsWith( 'speed-' )
 	);
 	if ( speedClass ) {
-		speed = parseInt( speedClass.replace( 'speed-', '' ), 10 ) || 50;
+		speed = parseFloat( speedClass.replace( 'speed-', '' ) ) || 50;
 	}
 	if ( ! isUsableSize( speed ) ) {
 		speed = 50;
@@ -408,8 +417,11 @@ function initMarquee( marquee ) {
 		template.appendChild( hideCopy( item.cloneNode( true ) ) );
 	} );
 
+	const content = marquee.querySelector( CONTENT_SELECTOR );
+
 	const state = {
-		content: marquee.querySelector( CONTENT_SELECTOR ),
+		content,
+		named: !! content && content.hasAttribute( 'aria-label' ),
 		itemsContainer,
 		template,
 		originalCount: originalItems.length,
