@@ -1,9 +1,11 @@
-import { __ , sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { useRefEffect } from '@wordpress/compose';
 import { useState } from '@wordpress/element';
 import {
 	addToggleModeListener,
+	getToggleAriaLabel,
+	setInitialColorScheme,
 	toggleColorMode,
 	updateToggleClass,
 	updateToggleAriaLabel,
@@ -31,6 +33,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			const { defaultView } = ownerDocument;
 
 			setLocalWindow( defaultView, defaultView );
+			setInitialColorScheme( defaultMode );
 
 			const removeListeners = addToggleModeListener( defaultView );
 
@@ -38,7 +41,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			return removeListeners;
 		},
-		[ setLocalWindow ]
+		[ setLocalWindow, defaultMode ]
 	);
 
 	/**
@@ -54,11 +57,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		updateToggleAriaLabel( localWindow );
 	};
 
-	const ariaLabel = sprintf(
-		/* translators: %s: color mode */
-		__( 'Switch to %s mode', 'light-dark-toggle' ),
-		defaultMode
-	);
+	const ariaLabel = getToggleAriaLabel( defaultMode );
 
 	return (
 		<div>
