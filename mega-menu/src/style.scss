@@ -47,6 +47,11 @@
 			transform: unset;
 		}
 
+		// Lets the submenus of a Navigation block in the panel open past its edge.
+		&:where(:has(.wp-block-navigation .wp-block-navigation__submenu-container)) {
+			overflow: visible;
+		}
+
 		// Core styles every list in a Navigation block as menu items. The lists
 		// in the panel are content, so they get their bullets and indents back.
 		// A Page List in one of the panel's own Navigation blocks is a menu.
