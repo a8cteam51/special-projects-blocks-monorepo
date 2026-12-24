@@ -49,30 +49,35 @@
 
 		// Core styles every list in a Navigation block as menu items. The lists
 		// in the panel are content, so they get their bullets and indents back.
-		ul:is(.wp-block-list, .wp-block-page-list) {
+		// A Page List in one of the panel's own Navigation blocks is a menu.
+		$page-list: ".wp-block-page-list:where(:not(.wp-block-a8csp-mega-menu__menu-container .wp-block-navigation *))";
+		$lists: ":is(.wp-block-list, #{$page-list})";
+		// A list style, such as a theme's checkmarks, sets its own marker.
+		$no-style: ":where(:not([class*='is-style-']))";
+
+		ul#{$lists} {
 			display: block;
 			padding-inline-start: revert;
 		}
 
-		// A list style, such as a theme's checkmarks, sets its own marker.
-		ul:is(.wp-block-list, .wp-block-page-list):where(:not([class*="is-style-"])) {
+		ul#{$lists}#{$no-style} {
 			list-style-type: disc;
 		}
 
-		:is(.wp-block-list, .wp-block-page-list) li {
+		#{$lists} li {
 			list-style: inherit;
 		}
 
-		:is(.wp-block-list, .wp-block-page-list) ul {
+		#{$lists} ul#{$no-style} {
 			list-style-type: circle;
 		}
 
-		ul:is(.wp-block-list, .wp-block-page-list):not(:first-child) {
+		ul#{$lists}:not(:first-child):where(:not(li > ul)) {
 			margin-block-start: var(--wp--style--block-gap, 1em);
 		}
 
 		// Core hides nested pages in a dropdown.
-		.wp-block-page-list .wp-block-navigation__submenu-container {
+		#{$page-list} .wp-block-navigation__submenu-container {
 			all: revert;
 			list-style-type: circle;
 		}

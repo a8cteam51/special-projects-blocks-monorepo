@@ -76,7 +76,9 @@ function a8csp_mega_menu_show_panel_navigation( $parsed_block ) {
 		$parsed_block['attrs']['overlayMenu'] = 'never';
 	}
 
-	$parsed_block['innerBlocks'] = array_map( __FUNCTION__, $parsed_block['innerBlocks'] );
+	if ( ! empty( $parsed_block['innerBlocks'] ) ) {
+		$parsed_block['innerBlocks'] = array_map( __FUNCTION__, $parsed_block['innerBlocks'] );
+	}
 
 	return $parsed_block;
 }
