@@ -683,7 +683,29 @@ import './view.css';
 	function setupFocusNavigation( instance ) {
 		const { slides, track } = instance;
 
+		// Browsers scroll the track to an element that receives focus. Slides
+		// move by transform, so undo that or they would move twice.
+		track.addEventListener( 'scroll', () => {
+			track.scrollLeft = 0;
+		} );
+
+		// Pressing a link or button in a partly visible slide focuses it. Moving
+		// the slide then could take it out from under the pointer before release.
+		let isPressing = false;
+		track.addEventListener( 'pointerdown', () => {
+			isPressing = true;
+		} );
+		[ 'pointerup', 'pointercancel' ].forEach( ( eventType ) => {
+			track.ownerDocument.addEventListener( eventType, () => {
+				isPressing = false;
+			} );
+		} );
+
 		track.addEventListener( 'focusin', ( e ) => {
+			if ( isPressing ) {
+				return;
+			}
+
 			const slide = Array.from( slides ).find( ( s ) =>
 				s.contains( e.target )
 			);
