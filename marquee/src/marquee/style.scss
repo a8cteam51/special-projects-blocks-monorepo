@@ -23,6 +23,8 @@
 	.marquee-content {
 		overflow: hidden;
 		width: 100%;
+		// Keeps an item scrolled to by keyboard clear of the fade and the button.
+		scroll-padding-inline: max(3.5rem, calc(var(--marquee-toggle-size, 2.5rem) + 1rem));
 
 		// The track is inline-flex, so in a block box it would sit on a line
 		// box and gain the line's descent below it. A flex box has no line box.
@@ -118,6 +120,15 @@
 		}
 	}
 
+	// The keyboard is in the row, see stopOnFocus() in view.js.
+	&.is-focused .marquee-items:not(.block-editor-block-list__layout *) {
+		animation: none;
+		// Room to scroll the last item clear of the pause button. The change of
+		// width also makes Chromium measure again how far the row can scroll. It
+		// kept the measure from when the row was moving, which can be too short.
+		padding-inline-end: calc(var(--marquee-toggle-size, 2.5rem) + 1rem);
+	}
+
 	&.direction-right .marquee-items:not(.block-editor-block-list__layout *) {
 		animation-direction: reverse;
 	}
@@ -129,8 +140,61 @@
 		display: block;
 	}
 
+	// Room for a button of 24px, the least that is easy to press.
+	&.has-pause-button {
+		min-height: 24px;
+	}
+
+	// The pause button. A theme can set its size and colors with the custom
+	// properties. The class is repeated to win over a theme's button styles.
+	.marquee-toggle.marquee-toggle.marquee-toggle {
+		position: absolute;
+		z-index: 1;
+		inset-block: 0;
+		inset-inline: auto 0.5rem;
+		box-sizing: border-box;
+		// A row can be lower than the button, and the block clips what sticks out.
+		height: min(var(--marquee-toggle-size, 2.5rem), 100%);
+		width: auto;
+		min-height: 0;
+		min-width: 0;
+		aspect-ratio: 1;
+		margin-block: auto;
+		margin-inline: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: var(--marquee-toggle-background, #eee);
+		color: var(--marquee-toggle-color, #000);
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			// Inside the button, where the block doesn't clip it.
+			outline-offset: -2px;
+		}
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+			max-height: none;
+			fill: currentcolor;
+			fill-rule: evenodd;
+		}
+
+		// With motion reduced nothing moves, so there is nothing to pause.
+		@media (prefers-reduced-motion: reduce) {
+
+			&:not(.block-editor-block-list__layout *) {
+				display: none;
+			}
+		}
+	}
+
 	// The mask sits on the content wrapper rather than the block, so a
-	// background or border set on the block stays solid at the edges.
+	// background or border set on the block, and the pause button, stay solid at
+	// the edges.
 	&.has-fade .marquee-content {
 		mask-image: linear-gradient(90deg, transparent, #000 50px, #000 calc(100% - 50px), transparent);
 

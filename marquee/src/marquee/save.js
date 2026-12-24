@@ -23,6 +23,7 @@ export default function save( { attributes } ) {
 		direction,
 		speed,
 		pauseOnHover,
+		showPauseButton,
 		gap,
 		fadeEdges,
 		verticalAlignment,
@@ -36,7 +37,9 @@ export default function save( { attributes } ) {
 			fadeEdges ? ' has-fade' : ''
 		} speed-${ speed } ${ pauseOnHover ? ' has-pause-on-hover' : '' }${
 			verticalAlignment ? ` align-${ verticalAlignment }` : ''
-		}${ hasMaxHeight ? ' has-max-height' : '' }`,
+		}${ hasMaxHeight ? ' has-max-height' : '' }${
+			showPauseButton ? ' has-pause-button' : ''
+		}`,
 		style: {
 			'--marquee-gap': `${ gap }px`,
 			...( hasMaxHeight && {

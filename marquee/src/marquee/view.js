@@ -9,11 +9,15 @@
  * - Publish `--marquee-translate` and `--duration` for the `marquee` keyframes.
  * - Support any number of instances per page, including instances that are
  *   hidden at load time (modals, tabs, accordions) or injected later.
+ * - Let visitors stop the row: on hover, with keyboard focus, or with a pause
+ *   button when the block has one.
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/#view-script
  */
 
 import { __ } from '@wordpress/i18n';
+
+import { PAUSE_ICON, PLAY_ICON } from './icons';
 
 const MARQUEE_SELECTOR = '.wp-block-a8csp-marquee';
 const CONTENT_SELECTOR = '.marquee-content';
@@ -118,15 +122,93 @@ function scheduleUpdate( marquee ) {
 }
 
 /**
- * Applies the play state derived from visibility and hover.
+ * Applies the play state derived from visibility and what the visitor stopped.
  *
  * @param {Object} state The instance state.
  */
 function updatePlayState( state ) {
 	state.itemsContainer.style.setProperty(
 		'--play-state',
-		state.visible && ! state.hovered ? 'running' : 'paused'
+		state.visible && ! state.hovered && ! state.focused && ! state.paused
+			? 'running'
+			: 'paused'
 	);
+}
+
+/**
+ * Adds the pause button. It comes before the row, so a keyboard reaches it
+ * before the items it stops.
+ *
+ * @param {Element} marquee The block root.
+ * @param {Object}  state   The instance state.
+ */
+function addPauseButton( marquee, state ) {
+	const button = document.createElement( 'button' );
+	button.type = 'button';
+	button.className = 'marquee-toggle';
+	button.innerHTML =
+		'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path/></svg>';
+
+	const render = () => {
+		button.setAttribute(
+			'aria-label',
+			state.paused
+				? __( 'Play animation', 'marquee' )
+				: __( 'Pause animation', 'marquee' )
+		);
+		button
+			.querySelector( 'path' )
+			.setAttribute( 'd', state.paused ? PLAY_ICON : PAUSE_ICON );
+	};
+	render();
+
+	button.addEventListener( 'click', () => {
+		state.paused = ! state.paused;
+		// The pointer is on the button, and after a tap it stays there. Pause on
+		// Hover would keep the row still after Play.
+		state.hovered = false;
+		render();
+		updatePlayState( state );
+	} );
+
+	marquee.prepend( button );
+}
+
+/**
+ * Stops the row while the keyboard is in it. The row goes back to its start,
+ * because an item the animation has moved past the edge can't be scrolled to.
+ *
+ * @param {Element} marquee The block root.
+ * @param {Object}  state   The instance state.
+ */
+function stopOnFocus( marquee, state ) {
+	const { content } = state;
+
+	content.addEventListener( 'focusin', ( { target } ) => {
+		// With motion reduced the row is still, and the visitor scrolls it. A
+		// mouse press focuses a link too, and moving the row then would take the
+		// link away from the pointer before the click.
+		if (
+			( reducedMotion && reducedMotion.matches ) ||
+			! target.matches( ':focus-visible' )
+		) {
+			return;
+		}
+		state.focused = true;
+		marquee.classList.add( 'is-focused' );
+		updatePlayState( state );
+		target.scrollIntoView( { block: 'nearest', inline: 'nearest' } );
+	} );
+
+	content.addEventListener( 'focusout', ( { relatedTarget } ) => {
+		if ( ! state.focused || content.contains( relatedTarget ) ) {
+			return;
+		}
+		state.focused = false;
+		marquee.classList.remove( 'is-focused' );
+		content.scrollLeft = 0;
+		updatePlayState( state );
+	} );
 }
 
 /**
@@ -430,6 +512,8 @@ function initMarquee( marquee ) {
 		signature: '',
 		visible: true,
 		hovered: false,
+		focused: false,
+		paused: false,
 		warnedZeroWidth: false,
 		scrollable: false,
 		imagesRequested: false,
@@ -438,11 +522,22 @@ function initMarquee( marquee ) {
 	instances.set( marquee, state );
 	marqueeOf.set( itemsContainer, marquee );
 
+	if ( marquee.classList.contains( 'has-pause-button' ) ) {
+		addPauseButton( marquee, state );
+	}
+
+	if ( content ) {
+		stopOnFocus( marquee, state );
+	}
+
 	if ( marquee.classList.contains( 'has-pause-on-hover' ) ) {
-		marquee.addEventListener( 'mouseenter', () => {
+		const onEnter = () => {
 			state.hovered = true;
 			updatePlayState( state );
-		} );
+		};
+		marquee.addEventListener( 'mouseenter', onEnter );
+		// Also when the pointer comes from the pause button, after Play.
+		content?.addEventListener( 'mouseenter', onEnter );
 
 		marquee.addEventListener( 'mouseleave', () => {
 			state.hovered = false;

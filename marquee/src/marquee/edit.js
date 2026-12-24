@@ -38,6 +38,8 @@ import {
 } from '@wordpress/components';
 import { useState, useRef, useEffect } from '@wordpress/element';
 
+import { PAUSE_ICON } from './icons';
+
 /**
  * The edit function describes the structure of your block in the
  * context of the editor. This represents what the editor will
@@ -56,6 +58,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		direction,
 		speed,
 		pauseOnHover,
+		showPauseButton,
 		gap,
 		fadeEdges,
 		verticalAlignment,
@@ -186,6 +189,17 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<ToggleControl
+						label={ __( 'Show pause button', 'marquee' ) }
+						help={ __(
+							'Lets visitors stop the row, also by keyboard and touch. Accessibility guidelines ask for this when something moves for more than five seconds.',
+							'marquee'
+						) }
+						checked={ showPauseButton }
+						onChange={ ( value ) =>
+							setAttributes( { showPauseButton: value } )
+						}
+					/>
+					<ToggleControl
 						label={ __( 'Fade Edges', 'marquee' ) }
 						help={ __(
 							'Add fade effect to left and right edges',
@@ -254,6 +268,14 @@ export default function Edit( { attributes, setAttributes } ) {
 				/>
 			</InspectorControls>
 			<div { ...blockProps }>
+				{ showPauseButton && (
+					// Shows where the button goes. The view script adds the real one.
+					<span className="marquee-toggle" aria-hidden="true">
+						<svg viewBox="0 0 24 24">
+							<path d={ PAUSE_ICON } />
+						</svg>
+					</span>
+				) }
 				<div className="marquee-content">
 					<div className="marquee-items">
 						<InnerBlocks />
