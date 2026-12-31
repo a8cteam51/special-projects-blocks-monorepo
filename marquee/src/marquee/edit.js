@@ -87,12 +87,13 @@ export default function Edit( { attributes, setAttributes } ) {
 
 		// The canvas's own window, so the Mobile preview counts as a small screen.
 		const view = itemsContainer.ownerDocument.defaultView;
+		const smallScreen = view?.matchMedia( SMALL_SCREEN_QUERY );
 		const measure = () => {
 			const width = itemsContainer.offsetWidth;
-			const isSmall = view?.matchMedia( SMALL_SCREEN_QUERY ).matches;
 			if ( width > 0 ) {
 				setDuration(
-					( width * 0.5 ) / ( ( isSmall && speedSmall ) || speed )
+					( width * 0.5 ) /
+						( ( smallScreen?.matches && speedSmall ) || speed )
 				);
 			}
 		};
@@ -103,7 +104,12 @@ export default function Edit( { attributes, setAttributes } ) {
 		}
 		const observer = new view.ResizeObserver( measure );
 		observer.observe( itemsContainer );
-		return () => observer.disconnect();
+		// In a fixed-width parent, the row doesn't resize with the screen.
+		smallScreen?.addEventListener( 'change', measure );
+		return () => {
+			observer.disconnect();
+			smallScreen?.removeEventListener( 'change', measure );
+		};
 	}, [ speed, speedSmall, isPreviewingAnimation ] );
 
 	const blockProps = useBlockProps( {
