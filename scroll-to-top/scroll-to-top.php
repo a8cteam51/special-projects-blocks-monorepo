@@ -44,7 +44,7 @@ add_action( 'init', 'wpcomsp_scroll_to_top_block_init' );
  * @return string
  */
 function wpcomsp_scroll_to_top_add_name( $block_content, $block ) {
-	if ( ! empty( $block['attrs']['label'] ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+	if ( '' !== trim( $block['attrs']['label'] ?? '' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $block_content;
 	}
 
@@ -57,7 +57,7 @@ function wpcomsp_scroll_to_top_add_name( $block_content, $block ) {
 
 	$processor = new WP_HTML_Tag_Processor( $block_content );
 
-	if ( $processor->next_tag( array( 'class_name' => 'scroll-to-top-button' ) ) ) {
+	if ( $processor->next_tag( array( 'class_name' => 'scroll-to-top-button' ) ) && null === $processor->get_attribute( 'aria-label' ) ) {
 		$processor->set_attribute( 'aria-label', __( 'Back to top', 'scroll-to-top' ) );
 	}
 
