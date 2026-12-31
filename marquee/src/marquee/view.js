@@ -18,6 +18,7 @@
 import { __ } from '@wordpress/i18n';
 
 import { PAUSE_ICON, PLAY_ICON } from './icons';
+import { SMALL_SCREEN_QUERY } from './small-screen';
 
 const MARQUEE_SELECTOR = '.wp-block-a8csp-marquee';
 const CONTENT_SELECTOR = '.marquee-content';
@@ -63,6 +64,15 @@ const FOCUSABLE_SELECTOR = [
  */
 const reducedMotion = window.matchMedia
 	? window.matchMedia( '(prefers-reduced-motion: reduce)' )
+	: null;
+
+/**
+ * Whether the screen is small enough for the block's own small-screen speed.
+ *
+ * @type {MediaQueryList|null}
+ */
+const smallScreen = window.matchMedia
+	? window.matchMedia( SMALL_SCREEN_QUERY )
 	: null;
 
 /** @type {WeakMap<Element, Object>} Per-instance state, keyed by the block root. */
@@ -393,7 +403,10 @@ function update( marquee ) {
 	}
 
 	// Nothing measurable changed, so leave the running animation alone.
-	const signature = `${ totalWidth }:${ copies }`;
+	const speed =
+		( smallScreen && smallScreen.matches && state.speedSmall ) ||
+		state.speed;
+	const signature = `${ totalWidth }:${ copies }:${ speed }`;
 	if ( state.signature === signature ) {
 		updateScrollRegion( state );
 		return;
@@ -411,7 +424,7 @@ function update( marquee ) {
 	// content, so the duration depends only on that copy, never on how many
 	// copies were needed to fill the track. The editor preview uses the same
 	// definition, so the two run at the same speed.
-	const duration = totalWidth / state.speed;
+	const duration = totalWidth / speed;
 	itemsContainer.style.setProperty( '--duration', `${ duration }s` );
 
 	updateScrollRegion( state );
@@ -460,6 +473,25 @@ const visibilityObserver = window.IntersectionObserver
 	: null;
 
 /**
+ * Reads a speed from one of the block's classes.
+ *
+ * @param {Element} marquee The block root.
+ * @param {string}  prefix  The part of the class before the number.
+ *
+ * @return {number} The speed, or 0 when there is no usable one.
+ */
+function readSpeed( marquee, prefix ) {
+	const speedClass = Array.from( marquee.classList ).find( ( cls ) =>
+		cls.startsWith( prefix )
+	);
+	const speed = speedClass
+		? parseFloat( speedClass.slice( prefix.length ) )
+		: 0;
+
+	return isUsableSize( speed ) ? speed : 0;
+}
+
+/**
  * Sets up a single marquee instance.
  *
  * @param {Element} marquee The block root.
@@ -481,17 +513,10 @@ function initMarquee( marquee ) {
 		return;
 	}
 
-	// speed is set by a class like speed-50, meaning 50 is the value of the speed.
-	let speed = 50;
-	const speedClass = Array.from( marquee.classList ).find( ( cls ) =>
-		cls.startsWith( 'speed-' )
-	);
-	if ( speedClass ) {
-		speed = parseFloat( speedClass.replace( 'speed-', '' ) ) || 50;
-	}
-	if ( ! isUsableSize( speed ) ) {
-		speed = 50;
-	}
+	// Speeds are set by classes: speed-50 means 50, and small-speed-30 means 30
+	// on small screens.
+	const speed = readSpeed( marquee, 'speed-' ) || 50;
+	const speedSmall = readSpeed( marquee, 'small-speed-' );
 
 	// The template only ever produces copies, so hide its items once here.
 	const template = document.createDocumentFragment();
@@ -509,6 +534,7 @@ function initMarquee( marquee ) {
 		originalCount: originalItems.length,
 		copies: 1,
 		speed,
+		speedSmall,
 		signature: '',
 		visible: true,
 		hovered: false,
@@ -636,6 +662,15 @@ function start() {
 					}
 					scheduleUpdate( marquee );
 				} )
+		);
+	}
+
+	// A marquee with a fixed width doesn't change size with the screen.
+	if ( smallScreen && smallScreen.addEventListener ) {
+		smallScreen.addEventListener( 'change', () =>
+			document
+				.querySelectorAll( MARQUEE_SELECTOR )
+				.forEach( ( marquee ) => scheduleUpdate( marquee ) )
 		);
 	}
 }

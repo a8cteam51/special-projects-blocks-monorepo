@@ -3,7 +3,7 @@ Contributors:      wpspecialprojects
 Tags:              block, marquee, scrolling, ticker, logos
 Requires at least: 6.7
 Tested up to:      6.7
-Stable tag:        0.3.0
+Stable tag:        0.4.0
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,6 +20,7 @@ In the editor the content stays still so it's easy to edit. Use **Preview Animat
 
 * **Scroll Direction** — left (default) or right.
 * **Speed** — 10 to 200 pixels per second, in steps of 0.5 (default 50).
+* **Speed on small screens** — a separate speed for screens narrower than 600px. Leave it empty to use the same speed everywhere.
 * **Gap between items** — 0 to 200px (default 20px).
 * **Pause on Hover** — on by default.
 * **Show pause button** — adds a button that stops and restarts the row, also by keyboard and touch. Off by default. A theme can set `--marquee-toggle-size`, `--marquee-toggle-background` and `--marquee-toggle-color`.
@@ -55,6 +56,9 @@ Requirements: Node.js 18+.
 4. `npm start` — development build with file watching
 
 == Changelog ==
+
+= 0.4.0 =
+* Add: "Speed on small screens" setting, for screens narrower than 600px. Leave it empty to use the same speed everywhere.
 
 = 0.3.0 =
 * Add: "Show pause button" setting, off by default. The button stops and restarts the row by mouse, keyboard and touch. It is hidden for visitors who prefer reduced motion, because their row doesn't move.

@@ -22,6 +22,7 @@ export default function save( { attributes } ) {
 	const {
 		direction,
 		speed,
+		speedSmall,
 		pauseOnHover,
 		showPauseButton,
 		gap,
@@ -39,7 +40,7 @@ export default function save( { attributes } ) {
 			verticalAlignment ? ` align-${ verticalAlignment }` : ''
 		}${ hasMaxHeight ? ' has-max-height' : '' }${
 			showPauseButton ? ' has-pause-button' : ''
-		}`,
+		}${ speedSmall ? ` small-speed-${ speedSmall }` : '' }`,
 		style: {
 			'--marquee-gap': `${ gap }px`,
 			...( hasMaxHeight && {
