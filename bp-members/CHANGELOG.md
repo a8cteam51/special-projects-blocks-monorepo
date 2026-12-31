@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.3
+
+### Security
+
+- The Members X Profile binding now follows the visibility each member chose for a field. A field the current visitor isn't allowed to see renders empty, as it does on the member's BuddyPress profile.
+
 ## 0.1.2
 
 ### Fixed

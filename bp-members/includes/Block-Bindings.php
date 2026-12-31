@@ -135,7 +135,7 @@ class Block_Bindings {
 	 * @param array<mixed> $source_args    The block binding source arguments, expected to contain 'field_id'.
 	 * @param \WP_Block    $block_instance The block instance for which the value is being retrieved.
 	 *
-	 * @return string The value of the member X profile field, or an empty string if not found.
+	 * @return string The value of the member X profile field, or an empty string if not found or hidden from the current user.
 	 */
 	public static function member_x_profile( array $source_args, $block_instance ): string {
 		$member_id  = self::get_member_id( $block_instance->context );
@@ -143,6 +143,11 @@ class Block_Bindings {
 		$field_id   = xprofile_get_field_id_from_name( $field_name );
 
 		if ( 0 === $field_id || null === $field_id ) {
+			return '';
+		}
+
+		// bp_get_profile_field_data() doesn't check the visibility the member chose for the field.
+		if ( in_array( (int) $field_id, bp_xprofile_get_hidden_fields_for_user( $member_id, bp_loggedin_user_id() ), true ) ) {
 			return '';
 		}
 
