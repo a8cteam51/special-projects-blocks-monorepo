@@ -2,7 +2,7 @@
 Contributors:      wpspecialprojects
 Tags:              block BuddyPress
 Tested up to:      6.8
-Stable tag:        0.2.3
+Stable tag:        0.2.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,14 @@ add_filter( 'bp_groups_progress_bar', function() {
 } );
 ```
 
+The Group Contributors block only shows the members of a private or hidden group to people who can access that group. To show the contributors of private groups to everyone, use this filter:
+
+```
+add_filter( 'bp_groups_contributors_visible', function( $visible, $group ) {
+	return $visible || 'private' === $group->status;
+}, 10, 2 );
+```
+
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/bp-groups` directory, or install the plugin through the WordPress plugins screen directly.
@@ -104,6 +112,10 @@ wp.domReady( () => {
 2. Screenshot of how this looks in the front end.
 
 == Changelog ==
+
+= 0.2.4 =
+Security: the Group Contributors block no longer lists the members of a private or hidden group to people who can't access that group.
+Added the `bp_groups_contributors_visible` filter, for sites that want to show a private group's contributors to everyone.
 
 = 0.2.3 =
 Fixed a PHP notice on group pages, where the current group object was compared with an integer.
