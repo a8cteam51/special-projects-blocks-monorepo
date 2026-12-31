@@ -173,6 +173,14 @@ const { actions, state, helpers } = store( 'a8csp/modal', {
 					media.pause();
 				}
 			} );
+
+			// A player in an iframe can't be paused from here. A new copy stops it, whoever the provider is.
+			// Setting its src again can add a step to the browser history.
+			modal
+				.querySelectorAll( '.wp-block-embed iframe[src]' )
+				.forEach( ( iframe ) => {
+					iframe.replaceWith( iframe.cloneNode() );
+				} );
 		},
 		hasTransition( element ) {
 			return parseFloat( getComputedStyle(element)['transitionDuration'] );
