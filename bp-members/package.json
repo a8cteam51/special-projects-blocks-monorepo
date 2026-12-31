@@ -1,6 +1,6 @@
 {
 	"name": "bp-members",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "BuddyPress-gated member list and member variation blocks.",
 	"author": "Automattic Special Projects Team",
 	"license": "GPL-2.0-or-later",
