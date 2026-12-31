@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.2.4
+
+### Security
+
+- The Group Contributors block no longer lists the members of a private or hidden group to people who can't access that group. It renders nothing for them, including the member count.
+
+### Added
+
+- `bp_groups_contributors_visible` filter, for sites that want to show a private group's contributors to everyone.
+
 ## 0.2.3
 
 ### Fixed

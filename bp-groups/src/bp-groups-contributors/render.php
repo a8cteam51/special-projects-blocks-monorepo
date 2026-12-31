@@ -9,6 +9,19 @@ if ( 0 === $group ) {
 	return '';
 }
 
+/**
+ * Filters whether the current user can see a group's contributors.
+ *
+ * Defaults to whether they can access the group, so the members of private and hidden groups
+ * are only shown to that group's members and to site moderators.
+ *
+ * @param bool             $visible Whether to show the contributors.
+ * @param \BP_Groups_Group $group   The group whose contributors are being shown.
+ */
+if ( ! apply_filters( 'bp_groups_contributors_visible', bp_group_is_visible( $group ), $group ) ) {
+	return '';
+}
+
 $args = array(
 	'group_id'   => $group->id,
 	'group_role' => array( 'admin', 'mod', 'member' ),
