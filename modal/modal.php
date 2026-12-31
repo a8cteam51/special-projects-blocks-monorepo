@@ -259,6 +259,7 @@ add_action( 'wp_footer', 'a8csp_modal_insert_modal_templates', 0 );
  * Renders the content of a modal template part.
  *
  * Follows the steps of core's Template Part block, which handle embeds and shortcodes as well as blocks.
+ * Embeds come before wptexturize() here, as in the_content: it turns the "--" in some video addresses into a dash.
  *
  * @see render_block_core_template_part()
  *
@@ -272,11 +273,11 @@ function a8csp_modal_render_content( $content ) {
 	$content = shortcode_unautop( $content );
 	$content = do_shortcode( $content );
 	$content = do_blocks( $content );
+	$content = $wp_embed->autoembed( $content );
 	$content = wptexturize( $content );
 	$content = convert_smilies( $content );
-	$content = wp_filter_content_tags( $content, 'template_part_modal' );
 
-	return $wp_embed->autoembed( $content );
+	return wp_filter_content_tags( $content, 'a8csp_modal_content' );
 }
 
 /**
@@ -293,7 +294,7 @@ function a8csp_modal_render_content( $content ) {
  * @return array|false
  */
 function a8csp_modal_skip_loading_optimization( $loading_attrs, $tag_name, $attr, $context ) {
-	return 'template_part_modal' === $context ? array() : $loading_attrs;
+	return 'a8csp_modal_content' === $context ? array() : $loading_attrs;
 }
 
 add_filter( 'pre_wp_get_loading_optimization_attributes', 'a8csp_modal_skip_loading_optimization', 10, 4 );
