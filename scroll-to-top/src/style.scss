@@ -11,6 +11,12 @@
 	z-index: 1000;
 }
 
+.scroll-to-top-button.has-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+}
+
 .scroll-to-top-container {
 	display: none;
 	z-index: 1000;

@@ -17,6 +17,7 @@ import {
 	Button,
 	ToggleControl,
 	SelectControl,
+	TextControl,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
@@ -27,6 +28,7 @@ import { __ } from '@wordpress/i18n';
  * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
  */
 import './editor.scss';
+import { getButtonStyle, getForegroundStyles } from './button';
 
 /**
  * The edit function describes the structure of your block in the context of the
@@ -47,10 +49,14 @@ export default function Edit( { attributes, setAttributes } ) {
 		useCustomIcon,
 		iconUpload,
 		iconColor,
+		iconColorHover,
+		label,
 		buttonPosition,
+		buttonAlignment,
 		buttonFloatingRight,
 		buttonFloatingBottom,
 	} = attributes;
+	const foregroundStyles = getForegroundStyles( attributes );
 
 	const setBackgroundColor = ( newColor ) => {
 		setAttributes( { backgroundColor: newColor } );
@@ -167,14 +173,26 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 						value={ borderWidth }
 						onChange={ ( value ) => setBorderThickness( value ) }
-						min={ 1 }
+						min={ 0 }
 						max={ 10 }
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Icon Settings', 'scroll-to-top' ) }
+					title={ __( 'Icon and Text Settings', 'scroll-to-top' ) }
 				>
-					{ ! useCustomIcon && (
+					<TextControl
+						__nextHasNoMarginBottom
+						label={ __( 'Button Text', 'scroll-to-top' ) }
+						help={ __(
+							'Shown next to the icon. Leave empty to show only the icon, which screen readers announce as "Back to top".',
+							'scroll-to-top'
+						) }
+						value={ label }
+						onChange={ ( value ) =>
+							setAttributes( { label: value } )
+						}
+					/>
+					{ ( ! useCustomIcon || label ) && (
 						<PanelColorSettings
 							initialOpen={ false }
 							colorSettings={ [
@@ -182,7 +200,18 @@ export default function Edit( { attributes, setAttributes } ) {
 									value: iconColor,
 									onChange: seticonColor,
 									label: __(
-										'Default icon Color',
+										'Icon and Text Color',
+										'scroll-to-top'
+									),
+								},
+								{
+									value: iconColorHover,
+									onChange: ( newColor ) =>
+										setAttributes( {
+											iconColorHover: newColor,
+										} ),
+									label: __(
+										'Icon and Text Hover Color',
 										'scroll-to-top'
 									),
 								},
@@ -249,18 +278,41 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					{ buttonPosition === 'fixed' && (
 						<>
-							<RangeControl
-								label={ __(
-									'Floating Right (px)',
-									'scroll-to-top'
-								) }
-								value={ buttonFloatingRight }
+							<SelectControl
+								label={ __( 'Alignment', 'scroll-to-top' ) }
+								value={ buttonAlignment }
+								options={ [
+									{
+										label: __( 'Left', 'scroll-to-top' ),
+										value: 'left',
+									},
+									{
+										label: __( 'Center', 'scroll-to-top' ),
+										value: 'center',
+									},
+									{
+										label: __( 'Right', 'scroll-to-top' ),
+										value: 'right',
+									},
+								] }
 								onChange={ ( value ) =>
-									setButtonFloatingRight( value )
+									setAttributes( { buttonAlignment: value } )
 								}
-								min={ 0 }
-								max={ 100 }
 							/>
+							{ buttonAlignment !== 'center' && (
+								<RangeControl
+									label={ __(
+										'Distance from the Side (px)',
+										'scroll-to-top'
+									) }
+									value={ buttonFloatingRight }
+									onChange={ ( value ) =>
+										setButtonFloatingRight( value )
+									}
+									min={ 0 }
+									max={ 100 }
+								/>
+							) }
 							<RangeControl
 								label={ __(
 									'Floating Bottom (px)',
@@ -278,21 +330,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 			<button
-				className="scroll-to-top-button"
-				style={ {
-					borderColor,
-					borderRadius: `${ borderRadius }px`,
-					borderWidth: `${ borderWidth }px`,
-					position: buttonPosition === 'fixed' ? 'fixed' : 'relative',
-					right:
-						buttonPosition === 'fixed'
-							? `${ buttonFloatingRight }px`
-							: 'auto',
-					bottom:
-						buttonPosition === 'fixed'
-							? `${ buttonFloatingBottom }px`
-							: 'auto',
-				} }
+				className={ `scroll-to-top-button${
+					label ? ' has-label' : ''
+				}` }
+				style={ getButtonStyle( attributes ) }
 				data-position={ buttonPosition }
 			>
 				{ ! useCustomIcon ? (
@@ -312,9 +353,12 @@ export default function Edit( { attributes, setAttributes } ) {
 				) : (
 					<img
 						src={ iconUpload ? iconUpload.url : '' }
-						alt={ iconUpload ? iconUpload.alt : '' }
+						alt={ iconUpload && ! label ? iconUpload.alt : '' }
 						style={ { maxWidth: '20px' } }
 					/>
+				) }
+				{ label && (
+					<span className="scroll-to-top-label">{ label }</span>
 				) }
 			</button>
 			<style>
@@ -327,6 +371,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					}
 				` }
 			</style>
+			{ foregroundStyles && <style>{ foregroundStyles }</style> }
 		</div>
 	);
 }
