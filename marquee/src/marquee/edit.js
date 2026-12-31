@@ -26,6 +26,7 @@ import {
  * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
  */
 import './editor.scss';
+import { SMALL_SCREEN_QUERY } from './small-screen';
 
 import {
 	BaseControl,
@@ -57,6 +58,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const {
 		direction,
 		speed,
+		speedSmall,
 		pauseOnHover,
 		showPauseButton,
 		gap,
@@ -83,22 +85,32 @@ export default function Edit( { attributes, setAttributes } ) {
 			return;
 		}
 
+		// The canvas's own window, so the Mobile preview counts as a small screen.
+		const view = itemsContainer.ownerDocument.defaultView;
+		const smallScreen = view?.matchMedia( SMALL_SCREEN_QUERY );
 		const measure = () => {
 			const width = itemsContainer.offsetWidth;
 			if ( width > 0 ) {
-				setDuration( ( width * 0.5 ) / speed );
+				setDuration(
+					( width * 0.5 ) /
+						( ( smallScreen?.matches && speedSmall ) || speed )
+				);
 			}
 		};
 		measure();
 
-		const view = itemsContainer.ownerDocument.defaultView;
 		if ( ! view || ! view.ResizeObserver ) {
 			return;
 		}
 		const observer = new view.ResizeObserver( measure );
 		observer.observe( itemsContainer );
-		return () => observer.disconnect();
-	}, [ speed, isPreviewingAnimation ] );
+		// In a fixed-width parent, the row doesn't resize with the screen.
+		smallScreen?.addEventListener( 'change', measure );
+		return () => {
+			observer.disconnect();
+			smallScreen?.removeEventListener( 'change', measure );
+		};
+	}, [ speed, speedSmall, isPreviewingAnimation ] );
 
 	const blockProps = useBlockProps( {
 		ref: blockRef,
@@ -169,6 +181,21 @@ export default function Edit( { attributes, setAttributes } ) {
 						min={ 10 }
 						max={ 200 }
 						step={ 0.5 }
+					/>
+					<RangeControl
+						label={ __( 'Speed on small screens', 'marquee' ) }
+						help={ __(
+							'For screens narrower than 600px. Leave empty to use the same speed everywhere.',
+							'marquee'
+						) }
+						value={ speedSmall }
+						onChange={ ( value ) =>
+							setAttributes( { speedSmall: value } )
+						}
+						min={ 10 }
+						max={ 200 }
+						step={ 0.5 }
+						allowReset={ true }
 					/>
 					<RangeControl
 						label={ __( 'Gap between items', 'marquee' ) }

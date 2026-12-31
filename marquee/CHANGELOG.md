@@ -1,3 +1,6 @@
+0.4.0
+- Add: "Speed on small screens" setting, for screens narrower than 600px. Where items get smaller on small screens, more of them pass each second and the row looks faster. Leave it empty to use the same speed everywhere. The editor preview follows it too (#280).
+
 0.3.0
 - Add: "Show pause button" setting, off by default. The view script puts a button before the row that stops and restarts it, by mouse, keyboard and touch (WCAG 2.2.2). It is hidden with reduced motion, because the row is still. A theme can set `--marquee-toggle-size`, `--marquee-toggle-background` and `--marquee-toggle-color` (#270).
 - Add: The row stops while a link in it has keyboard focus, and the link is scrolled into view (#270).
