@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "wpcomsp/scroll-to-top",
-	"version": "0.1.2",
+	"version": "0.2.0",
 	"title": "Scroll to Top",
 	"category": "widgets",
 	"icon": "arrow-up-alt",
@@ -35,6 +35,13 @@
 			"type": "string",
 			"default": "var(--wp--preset--color--white)"
 		},
+		"iconColorHover": {
+			"type": "string"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
 		"iconUpload": {
 			"type": "object"
 		},
@@ -45,6 +52,10 @@
 		"buttonPosition": {
 			"type": "string",
 			"default": "fixed"
+		},
+		"buttonAlignment": {
+			"type": "string",
+			"default": "right"
 		},
 		"buttonFloatingRight": {
 			"type": "number",

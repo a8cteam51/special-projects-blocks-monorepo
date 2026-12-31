@@ -2,7 +2,7 @@
 Contributors:      wpspecialprojects
 Tags:              block, scroll, button
 Tested up to:      6.1
-Stable tag:        0.1.2
+Stable tag:        0.2.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,9 +14,10 @@ The Scroll to Top block provides an easy way to add a fixed or floating button t
 
 Features:
 * Customizable button appearance
-* Adjustable position on the page
+* Floating on the left, in the center or on the right, or static
+* Optional text next to the icon
 * Custom icon support
-* Color customization for background, hover state, and icon
+* Color customization for the background, icon and text, each with a hover color
 * Border customization options
 * Responsive design
 
@@ -47,7 +48,8 @@ Yes, the block offers extensive customization options including:
 * Background color
 * Hover state color
 * Border color, width, and radius
-* Icon color
+* Icon and text color, and their hover color
+* Button text
 * Custom icon upload
 * Button position and spacing
 
@@ -56,6 +58,13 @@ Yes, the block offers extensive customization options including:
 Yes, the Scroll to Top block is fully responsive and works on all devices.
 
 == Changelog ==
+
+= 0.2.0 =
+* New: Optional text next to the icon.
+* New: A floating button can sit on the left, in the center or on the right.
+* New: Hover color for the icon and text.
+* New: The border can be turned off by setting its thickness to 0.
+* Fix: A button without text, or alternative text on its custom icon, is announced as "Back to top" by screen readers. It had no name.
 
 = 0.1.2 =
 * Removed the self-update mechanism. Updates are now installed manually from GitHub releases.
@@ -70,6 +79,9 @@ Yes, the Scroll to Top block is fully responsive and works on all devices.
 * Added support for custom icons
 
 == Upgrade Notice ==
+
+= 0.2.0 =
+Adds button text, alignment and a hover color for the icon, and names the button for screen readers.
 
 = 0.1.2 =
 Removed the self-update mechanism. Updates are now installed manually from GitHub releases.

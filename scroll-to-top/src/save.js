@@ -1,38 +1,26 @@
 import { useBlockProps } from '@wordpress/block-editor';
 
+import { getButtonStyle, getForegroundStyles } from './button';
+
 export default function save( { attributes } ) {
 	const {
 		backgroundColor,
 		backgroundColorHover,
-		borderColor,
-		borderRadius,
-		borderWidth,
 		iconUpload,
 		useCustomIcon,
 		iconColor,
+		label,
 		buttonPosition,
-		buttonFloatingRight,
-		buttonFloatingBottom,
 	} = attributes;
+	const foregroundStyles = getForegroundStyles( attributes );
 
 	return (
 		<div { ...useBlockProps.save() } className="scroll-to-top-container">
 			<button
-				className="scroll-to-top-button"
-				style={ {
-					borderColor,
-					borderRadius: `${ borderRadius }px`,
-					borderWidth: `${ borderWidth }px`,
-					position: buttonPosition === 'fixed' ? 'fixed' : 'relative',
-					right:
-						buttonPosition === 'fixed'
-							? `${ buttonFloatingRight }px`
-							: 'auto',
-					bottom:
-						buttonPosition === 'fixed'
-							? `${ buttonFloatingBottom }px`
-							: 'auto',
-				} }
+				className={ `scroll-to-top-button${
+					label ? ' has-label' : ''
+				}` }
+				style={ getButtonStyle( attributes ) }
 				data-position={ buttonPosition }
 			>
 				{ ! iconUpload && ! useCustomIcon ? ( // Render SVG icon if no image is uploaded
@@ -52,9 +40,12 @@ export default function save( { attributes } ) {
 				) : (
 					<img
 						src={ iconUpload ? iconUpload.url : '' }
-						alt={ iconUpload ? iconUpload.alt : '' }
+						alt={ iconUpload && ! label ? iconUpload.alt : '' }
 						style={ { maxWidth: '20px' } }
 					/>
+				) }
+				{ label && (
+					<span className="scroll-to-top-label">{ label }</span>
 				) }
 			</button>
 			<style>
@@ -67,6 +58,7 @@ export default function save( { attributes } ) {
                     }
                 ` }
 			</style>
+			{ foregroundStyles && <style>{ foregroundStyles }</style> }
 		</div>
 	);
 }
