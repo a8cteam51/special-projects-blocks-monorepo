@@ -3,7 +3,7 @@ Contributors:      wpspecialprojects
 Tags:              block, modal, dialog, interactivity, accessibility
 Requires at least: 6.8
 Tested up to:      6.8
-Stable tag:        0.2.1
+Stable tag:        0.2.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ The block is powered by the WordPress Interactivity API, so opening, closing, fo
 = Features =
 
 * **Reusable modal template parts** — modal content lives in a custom "Modal" template part area. Create a modal once and reference it from any number of Modal buttons.
-* **Block-based modal content** — because the modal is a template part, you can place any blocks inside it. The template part content is rendered with `do_blocks()` on the frontend.
+* **Block-based modal content** — because the modal is a template part, you can place any blocks inside it. Embeds and shortcodes in it work as they do in any other template part.
 * **Interactivity API powered** — open, close, keyboard handling, and outside-click detection are driven by the Interactivity API view module, not bespoke JavaScript.
 * **Accessible dialog markup** — the modal container renders with `role="dialog"`, `aria-modal="true"`, and `aria-hidden`/`inert` bound to its open state. Per-modal screen-reader title and description are bound from the stored settings.
 * **Focus management** — on open, focus moves to the first focusable element inside the modal, or to the close button if there is none. On close, focus returns to the button that originally opened the modal.
@@ -72,6 +72,10 @@ Yes. The plugin adds the Modal button to the blocks allowed inside the core Navi
 Yes. A Modal button can be placed inside a modal's content to trigger a second modal. When the second modal closes, focus returns to the button that opened it.
 
 == Changelog ==
+
+= 0.2.2 =
+* Fix: An Embed block in a modal shows its player instead of its web address. Modal content now goes through the same steps as any other template part, so shortcodes work in it too.
+* Fix: Closing a modal, or opening another one from inside it, stops the player in an Embed block. It starts from the beginning when the modal is opened again.
 
 = 0.2.1 =
 * Fix: Closing a modal, or opening another one from inside it, pauses the video and audio in it. Players in an iframe are not stopped.

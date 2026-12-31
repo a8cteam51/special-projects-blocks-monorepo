@@ -1,3 +1,10 @@
+## 0.2.2 (2026-12-31)
+
+### Fixed
+
+-   An Embed block in a modal shows its player. It showed its web address as text, because modal content only went through `do_blocks()`. It now goes through the same steps as any other template part, so shortcodes work in it too (#281).
+-   Closing a modal, or opening another one from inside it, stops the player in an Embed block by loading it again, so it starts from the beginning the next time. Other iframes, such as one in a Custom HTML block, are left alone.
+
 ## 0.2.1 (2026-12-24)
 
 ### Fixed

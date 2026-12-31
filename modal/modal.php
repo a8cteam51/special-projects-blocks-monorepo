@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Modal
  * Description:       A modal block that can be toggled open and closed.
- * Version:           0.2.1
+ * Version:           0.2.2
  * Requires at least: 6.8
  * Requires PHP:      7.2
  * Author:            Automattic Special Projects Team
@@ -256,6 +256,50 @@ add_action( 'wp_head', 'a8csp_modal_insert_modal_templates', 0 );
 add_action( 'wp_footer', 'a8csp_modal_insert_modal_templates', 0 );
 
 /**
+ * Renders the content of a modal template part.
+ *
+ * Follows the steps of core's Template Part block, which handle embeds and shortcodes as well as blocks.
+ * Embeds come before wptexturize() here, as in the_content: it turns the "--" in some video addresses into a dash.
+ *
+ * @see render_block_core_template_part()
+ *
+ * @param string $content The template part content.
+ *
+ * @return string
+ */
+function a8csp_modal_render_content( $content ) {
+	global $wp_embed;
+
+	$content = shortcode_unautop( $content );
+	$content = do_shortcode( $content );
+	$content = do_blocks( $content );
+	$content = $wp_embed->autoembed( $content );
+	$content = wptexturize( $content );
+	$content = convert_smilies( $content );
+
+	return wp_filter_content_tags( $content, 'a8csp_modal_content' );
+}
+
+/**
+ * Keeps the images in a modal out of core's loading optimization.
+ *
+ * A classic theme renders the modals in its header, where core takes the first large image for the most
+ * important one on the page and gives it a high fetch priority. An image in a closed modal is not that.
+ *
+ * @param array|false $loading_attrs The loading attributes, or false to let core work them out.
+ * @param string      $tag_name      The tag name.
+ * @param array       $attr          The attributes of the tag.
+ * @param string      $context       The context the tag is rendered in.
+ *
+ * @return array|false
+ */
+function a8csp_modal_skip_loading_optimization( $loading_attrs, $tag_name, $attr, $context ) {
+	return 'a8csp_modal_content' === $context ? array() : $loading_attrs;
+}
+
+add_filter( 'pre_wp_get_loading_optimization_attributes', 'a8csp_modal_skip_loading_optimization', 10, 4 );
+
+/**
  * Add the default inner content for the modal.
  *
  * @param array $template The template content.
@@ -266,7 +310,7 @@ function a8csp_modal_default_inner_content( $template ) {
 	?>
 	<div class="wp-block-a8csp-modal-container--inner">
 
-		<?php echo do_blocks( $template['content'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		<?php echo a8csp_modal_render_content( $template['content'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	</div>
 
 	<button
